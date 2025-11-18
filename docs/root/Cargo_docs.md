@@ -1,0 +1,100 @@
+# Cargo.toml - Comprehensive Documentation
+
+## File Metadata
+
+- **File Path**: `Cargo.toml`
+- **File Type**: TOML configuration
+- **Size**: 65 lines
+- **Purpose**: Package manifest
+
+## Original Source
+
+```toml
+[package]
+name = "databento"
+authors = ["Databento <support@databento.com>"]
+version = "0.35.0"
+edition = "2021"
+repository = "https://github.com/databento/databento-rs"
+description = "Official Databento client library"
+license = "Apache-2.0"
+# maximum of 5
+keywords = ["real-time", "historical", "market-data", "trading", "tick-data"]
+# see https://crates.io/category_slugs
+categories = ["api-bindings", "finance"]
+
+[package.metadata.docs.rs]
+# Document all features on docs.rs
+all-features = true
+# To build locally: `RUSTDOCFLAGS="--cfg docsrs" cargo +nightly doc --all-features --open`
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+default = ["historical", "live", "reqwest/default-tls"]
+historical = [
+  "dep:async-compression",
+  "dep:futures",
+  "dep:reqwest",
+  "dep:serde",
+  "dep:tokio-util",
+  "dep:serde_json",
+  "dep:zstd",
+  "tokio/fs"
+]
+live = ["tokio/net"]
+
+[dependencies]
+dbn = { version = "0.43.0", features = ["async", "serde"] }
+
+async-compression = { version = "0.4", features = ["tokio", "zstd"], optional = true }
+# Async stream trait
+futures = { version = "0.3", optional = true }
+# Used for Live authentication and historical checksums
+hex = "0.4"
+reqwest = { version = "0.12", optional = true, features = ["json", "stream"], default-features = false }
+serde = { version = "1.0", optional = true, features = ["derive"] }
+serde_json = { version = "1.0", optional = true }
+# Used for Live authentication and historical checksums
+sha2 = "0.10"
+thiserror = "2.0"
+time = { version = ">=0.3.35", features = ["macros", "parsing", "serde-human-readable"] }
+tokio = { version = ">=1.38", features = ["io-util", "macros"] }
+# Stream utils
+tokio-util = { version = "0.7", features = ["io"], optional = true }
+tracing = "0.1"
+typed-builder = "0.22"
+zstd = { version = "0.13", optional = true }
+
+[dev-dependencies]
+anyhow = "1.0.100"
+async-compression = { version = "0.4", features = ["tokio", "zstd"] }
+clap = { version = "4.5.48", features = ["derive"] }
+rstest = "0.26.1"
+tempfile = "3.23.0"
+tokio = { version = "1.47", features = ["full"] }
+tracing-subscriber = "0.3.20"
+wiremock = "0.6"
+
+```
+
+## High-Level Overview
+
+This file is a TOML configuration containing approximately 297 words of content. It serves as Package manifest in the databento-rs project.
+
+## Detailed Analysis
+
+This .toml file contains structured data or configuration.
+
+## Key Components
+
+- **dependencies**
+- **features**
+- **package**
+
+## Related Files
+
+- See repository index for complete file listing
+
+## Usage and Examples
+
+See related files and documentation for usage patterns.

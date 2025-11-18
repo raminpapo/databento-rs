@@ -1,0 +1,670 @@
+{
+  "text_files": [
+    {
+      "path": "CHANGELOG.md",
+      "full_path": "/home/user/databento-rs/CHANGELOG.md",
+      "name": "CHANGELOG.md",
+      "dir": ".",
+      "size": 29056,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "Cargo.toml",
+      "full_path": "/home/user/databento-rs/Cargo.toml",
+      "name": "Cargo.toml",
+      "dir": ".",
+      "size": 2105,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": ".gitignore",
+      "full_path": "/home/user/databento-rs/.gitignore",
+      "name": ".gitignore",
+      "dir": ".",
+      "size": 66,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "full_path": "/home/user/databento-rs/CODE_OF_CONDUCT.md",
+      "name": "CODE_OF_CONDUCT.md",
+      "dir": ".",
+      "size": 5224,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "README.md",
+      "full_path": "/home/user/databento-rs/README.md",
+      "name": "README.md",
+      "dir": ".",
+      "size": 4631,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": ".repo_book_generator.py",
+      "full_path": "/home/user/databento-rs/.repo_book_generator.py",
+      "name": ".repo_book_generator.py",
+      "dir": ".",
+      "size": 4939,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "full_path": "/home/user/databento-rs/CONTRIBUTING.md",
+      "name": "CONTRIBUTING.md",
+      "dir": ".",
+      "size": 378,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "LICENSE",
+      "full_path": "/home/user/databento-rs/LICENSE",
+      "name": "LICENSE",
+      "dir": ".",
+      "size": 9694,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "examples/live.rs",
+      "full_path": "/home/user/databento-rs/examples/live.rs",
+      "name": "live.rs",
+      "dir": "examples",
+      "size": 1162,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "examples/historical.rs",
+      "full_path": "/home/user/databento-rs/examples/historical.rs",
+      "name": "historical.rs",
+      "dir": "examples",
+      "size": 1292,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "examples/reference.rs",
+      "full_path": "/home/user/databento-rs/examples/reference.rs",
+      "name": "reference.rs",
+      "dir": "examples",
+      "size": 1775,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "examples/split_symbols.rs",
+      "full_path": "/home/user/databento-rs/examples/split_symbols.rs",
+      "name": "split_symbols.rs",
+      "dir": "examples",
+      "size": 3627,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "examples/live_smoke_test.rs",
+      "full_path": "/home/user/databento-rs/examples/live_smoke_test.rs",
+      "name": "live_smoke_test.rs",
+      "dir": "examples",
+      "size": 4444,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "full_path": "/home/user/databento-rs/.github/pull_request_template.md",
+      "name": "pull_request_template.md",
+      "dir": ".github",
+      "size": 1341,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.md",
+      "full_path": "/home/user/databento-rs/.github/ISSUE_TEMPLATE/bug_report.md",
+      "name": "bug_report.md",
+      "dir": ".github/ISSUE_TEMPLATE",
+      "size": 269,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "full_path": "/home/user/databento-rs/.github/ISSUE_TEMPLATE/config.yml",
+      "name": "config.yml",
+      "dir": ".github/ISSUE_TEMPLATE",
+      "size": 196,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.md",
+      "full_path": "/home/user/databento-rs/.github/ISSUE_TEMPLATE/feature_request.md",
+      "name": "feature_request.md",
+      "dir": ".github/ISSUE_TEMPLATE",
+      "size": 196,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": ".github/workflows/build.yaml",
+      "full_path": "/home/user/databento-rs/.github/workflows/build.yaml",
+      "name": "build.yaml",
+      "dir": ".github/workflows",
+      "size": 960,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": ".github/workflows/release.yaml",
+      "full_path": "/home/user/databento-rs/.github/workflows/release.yaml",
+      "name": "release.yaml",
+      "dir": ".github/workflows",
+      "size": 2068,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "src/error.rs",
+      "full_path": "/home/user/databento-rs/src/error.rs",
+      "name": "error.rs",
+      "dir": "src",
+      "size": 3300,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "src/live.rs",
+      "full_path": "/home/user/databento-rs/src/live.rs",
+      "name": "live.rs",
+      "dir": "src",
+      "size": 7103,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "src/historical.rs",
+      "full_path": "/home/user/databento-rs/src/historical.rs",
+      "name": "historical.rs",
+      "dir": "src",
+      "size": 8511,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "src/deserialize.rs",
+      "full_path": "/home/user/databento-rs/src/deserialize.rs",
+      "name": "deserialize.rs",
+      "dir": "src",
+      "size": 2136,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "src/lib.rs",
+      "full_path": "/home/user/databento-rs/src/lib.rs",
+      "name": "lib.rs",
+      "dir": "src",
+      "size": 9682,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "src/reference.rs",
+      "full_path": "/home/user/databento-rs/src/reference.rs",
+      "name": "reference.rs",
+      "dir": "src",
+      "size": 8520,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "src/reference/security.rs",
+      "full_path": "/home/user/databento-rs/src/reference/security.rs",
+      "name": "security.rs",
+      "dir": "src/reference",
+      "size": 15649,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "src/reference/enums.rs",
+      "full_path": "/home/user/databento-rs/src/reference/enums.rs",
+      "name": "enums.rs",
+      "dir": "src/reference",
+      "size": 82449,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "src/reference/corporate.rs",
+      "full_path": "/home/user/databento-rs/src/reference/corporate.rs",
+      "name": "corporate.rs",
+      "dir": "src/reference",
+      "size": 24662,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "src/reference/adjustment.rs",
+      "full_path": "/home/user/databento-rs/src/reference/adjustment.rs",
+      "name": "adjustment.rs",
+      "dir": "src/reference",
+      "size": 9968,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "src/live/protocol.rs",
+      "full_path": "/home/user/databento-rs/src/live/protocol.rs",
+      "name": "protocol.rs",
+      "dir": "src/live",
+      "size": 12588,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "src/live/client.rs",
+      "full_path": "/home/user/databento-rs/src/live/client.rs",
+      "name": "client.rs",
+      "dir": "src/live",
+      "size": 33874,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "src/historical/timeseries.rs",
+      "full_path": "/home/user/databento-rs/src/historical/timeseries.rs",
+      "name": "timeseries.rs",
+      "dir": "src/historical",
+      "size": 16070,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "src/historical/metadata.rs",
+      "full_path": "/home/user/databento-rs/src/historical/metadata.rs",
+      "name": "metadata.rs",
+      "dir": "src/historical",
+      "size": 24389,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "src/historical/symbology.rs",
+      "full_path": "/home/user/databento-rs/src/historical/symbology.rs",
+      "name": "symbology.rs",
+      "dir": "src/historical",
+      "size": 9887,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "src/historical/batch.rs",
+      "full_path": "/home/user/databento-rs/src/historical/batch.rs",
+      "name": "batch.rs",
+      "dir": "src/historical",
+      "size": 33809,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "src/historical/client.rs",
+      "full_path": "/home/user/databento-rs/src/historical/client.rs",
+      "name": "client.rs",
+      "dir": "src/historical",
+      "size": 12307,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "scripts/lint.sh",
+      "full_path": "/home/user/databento-rs/scripts/lint.sh",
+      "name": "lint.sh",
+      "dir": "scripts",
+      "size": 304,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "scripts/build.sh",
+      "full_path": "/home/user/databento-rs/scripts/build.sh",
+      "name": "build.sh",
+      "dir": "scripts",
+      "size": 274,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "scripts/format.sh",
+      "full_path": "/home/user/databento-rs/scripts/format.sh",
+      "name": "format.sh",
+      "dir": "scripts",
+      "size": 91,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "scripts/get_version.sh",
+      "full_path": "/home/user/databento-rs/scripts/get_version.sh",
+      "name": "get_version.sh",
+      "dir": "scripts",
+      "size": 194,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    },
+    {
+      "path": "scripts/test.sh",
+      "full_path": "/home/user/databento-rs/scripts/test.sh",
+      "name": "test.sh",
+      "dir": "scripts",
+      "size": 71,
+      "mime_type": "text/plain",
+      "is_text": true,
+      "is_binary": false
+    }
+  ],
+  "binary_files": [
+    {
+      "path": "tests/data/test_data.imbalance.dbn.zst",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.imbalance.dbn.zst",
+      "name": "test_data.imbalance.dbn.zst",
+      "dir": "tests/data",
+      "size": 637,
+      "mime_type": "application/zstd",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.tbbo.dbn.zst",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.tbbo.dbn.zst",
+      "name": "test_data.tbbo.dbn.zst",
+      "dir": "tests/data",
+      "size": 197,
+      "mime_type": "application/zstd",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.imbalance.dbn",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.imbalance.dbn",
+      "name": "test_data.imbalance.dbn",
+      "dir": "tests/data",
+      "size": 2320,
+      "mime_type": "application/octet-stream",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.mbo.dbn.zst",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.mbo.dbn.zst",
+      "name": "test_data.mbo.dbn.zst",
+      "dir": "tests/data",
+      "size": 172,
+      "mime_type": "application/zstd",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.mbo.dbn",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.mbo.dbn",
+      "name": "test_data.mbo.dbn",
+      "dir": "tests/data",
+      "size": 318,
+      "mime_type": "application/octet-stream",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.ohlcv-1d.dbn",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.ohlcv-1d.dbn",
+      "name": "test_data.ohlcv-1d.dbn",
+      "dir": "tests/data",
+      "size": 206,
+      "mime_type": "application/octet-stream",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.trades.dbn",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.trades.dbn",
+      "name": "test_data.trades.dbn",
+      "dir": "tests/data",
+      "size": 302,
+      "mime_type": "application/octet-stream",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.ohlcv-1m.dbn",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.ohlcv-1m.dbn",
+      "name": "test_data.ohlcv-1m.dbn",
+      "dir": "tests/data",
+      "size": 318,
+      "mime_type": "application/octet-stream",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.statistics.dbn",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.statistics.dbn",
+      "name": "test_data.statistics.dbn",
+      "dir": "tests/data",
+      "size": 256,
+      "mime_type": "application/octet-stream",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.definition.dbn",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.definition.dbn",
+      "name": "test_data.definition.dbn",
+      "dir": "tests/data",
+      "size": 2756,
+      "mime_type": "application/octet-stream",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.ohlcv-1m.dbn.zst",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.ohlcv-1m.dbn.zst",
+      "name": "test_data.ohlcv-1m.dbn.zst",
+      "dir": "tests/data",
+      "size": 162,
+      "mime_type": "application/zstd",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.definition.dbn.zst",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.definition.dbn.zst",
+      "name": "test_data.definition.dbn.zst",
+      "dir": "tests/data",
+      "size": 673,
+      "mime_type": "application/zstd",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.mbp-10.dbn",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.mbp-10.dbn",
+      "name": "test_data.mbp-10.dbn",
+      "dir": "tests/data",
+      "size": 942,
+      "mime_type": "application/octet-stream",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.ohlcv-1s.dbn",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.ohlcv-1s.dbn",
+      "name": "test_data.ohlcv-1s.dbn",
+      "dir": "tests/data",
+      "size": 318,
+      "mime_type": "application/octet-stream",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.mbp-10.dbn.zst",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.mbp-10.dbn.zst",
+      "name": "test_data.mbp-10.dbn.zst",
+      "dir": "tests/data",
+      "size": 372,
+      "mime_type": "application/zstd",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.mbp-1.dbn",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.mbp-1.dbn",
+      "name": "test_data.mbp-1.dbn",
+      "dir": "tests/data",
+      "size": 366,
+      "mime_type": "application/octet-stream",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.ohlcv-1s.dbn.zst",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.ohlcv-1s.dbn.zst",
+      "name": "test_data.ohlcv-1s.dbn.zst",
+      "dir": "tests/data",
+      "size": 155,
+      "mime_type": "application/zstd",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.tbbo.dbn",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.tbbo.dbn",
+      "name": "test_data.tbbo.dbn",
+      "dir": "tests/data",
+      "size": 366,
+      "mime_type": "application/octet-stream",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.ohlcv-1h.dbn.zst",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.ohlcv-1h.dbn.zst",
+      "name": "test_data.ohlcv-1h.dbn.zst",
+      "dir": "tests/data",
+      "size": 184,
+      "mime_type": "application/zstd",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.ohlcv-1h.dbn",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.ohlcv-1h.dbn",
+      "name": "test_data.ohlcv-1h.dbn",
+      "dir": "tests/data",
+      "size": 318,
+      "mime_type": "application/octet-stream",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.statistics.dbn.zst",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.statistics.dbn.zst",
+      "name": "test_data.statistics.dbn.zst",
+      "dir": "tests/data",
+      "size": 140,
+      "mime_type": "application/zstd",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.mbp-1.dbn.zst",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.mbp-1.dbn.zst",
+      "name": "test_data.mbp-1.dbn.zst",
+      "dir": "tests/data",
+      "size": 190,
+      "mime_type": "application/zstd",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.trades.dbn.zst",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.trades.dbn.zst",
+      "name": "test_data.trades.dbn.zst",
+      "dir": "tests/data",
+      "size": 171,
+      "mime_type": "application/zstd",
+      "is_text": false,
+      "is_binary": true
+    },
+    {
+      "path": "tests/data/test_data.ohlcv-1d.dbn.zst",
+      "full_path": "/home/user/databento-rs/tests/data/test_data.ohlcv-1d.dbn.zst",
+      "name": "test_data.ohlcv-1d.dbn.zst",
+      "dir": "tests/data",
+      "size": 99,
+      "mime_type": "application/zstd",
+      "is_text": false,
+      "is_binary": true
+    }
+  ],
+  "folders": [
+    ".github",
+    ".github/ISSUE_TEMPLATE",
+    ".github/workflows",
+    "examples",
+    "scripts",
+    "src",
+    "src/historical",
+    "src/live",
+    "src/reference",
+    "tests",
+    "tests/data"
+  ],
+  "total_files": 65
+}

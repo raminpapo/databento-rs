@@ -1,0 +1,267 @@
+# live.rs - Comprehensive Documentation
+
+## File Metadata
+
+- **File Path**: `src/live.rs`
+- **File Type**: Rust source code
+- **Size**: 207 lines
+- **Purpose**: Library source code
+
+## Original Source
+
+```rust
+//! The Live client and related API types. Used for both real-time data and intraday historical.
+
+mod client;
+pub mod protocol;
+
+use std::{net::SocketAddr, sync::Arc};
+
+use dbn::{SType, Schema, VersionUpgradePolicy};
+use time::{Duration, OffsetDateTime};
+use tokio::net::{lookup_host, ToSocketAddrs};
+use tracing::warn;
+use typed_builder::TypedBuilder;
+
+use crate::{ApiKey, Symbols};
+
+pub use client::Client;
+
+/// A subscription for real-time or intraday historical data.
+#[derive(Debug, Clone, TypedBuilder, PartialEq, Eq)]
+pub struct Subscription {
+    /// The symbols of the instruments to subscribe to.
+    #[builder(setter(into))]
+    pub symbols: Symbols,
+    /// The data record schema of data to subscribe to.
+    pub schema: Schema,
+    /// The symbology type of the symbols in [`symbols`](Self::symbols).
+    #[builder(default = SType::RawSymbol)]
+    pub stype_in: SType,
+    /// The inclusive start of subscription replay.
+    /// Pass [`OffsetDateTime::UNIX_EPOCH`](time::OffsetDateTime::UNIX_EPOCH) to request all available data.
+    /// When `None`, only real-time data is sent.
+    ///
+    /// Cannot be specified after the session is started with [`LiveClient::start`](crate::LiveClient::start).
+    /// See [`Intraday Replay`](https://databento.com/docs/api-reference-live/basics/intraday-replay).
+    #[builder(default, setter(strip_option))]
+    pub start: Option<OffsetDateTime>,
+    #[doc(hidden)]
+    /// Request subscription with snapshot. Only supported with `Mbo` schema.
+    /// Defaults to `false`. Conflicts with the `start` parameter.
+    #[builder(setter(strip_bool))]
+    pub use_snapshot: bool,
+    /// The optional numerical identifier associated with this subscription.
+    #[builder(default, setter(strip_option))]
+    pub id: Option<u32>,
+}
+
+#[doc(hidden)]
+#[derive(Debug, Copy, Clone)]
+pub struct Unset;
+
+/// A type-safe builder for the [`LiveClient`](Client). It will not allow you to call
+/// [`Self::build()`] before setting the required fields:
+/// - `key`
+/// - `dataset`
+#[derive(Debug, Clone)]
+pub struct ClientBuilder<AK, D> {
+    addr: Option<Arc<Vec<SocketAddr>>>,
+    key: AK,
+    dataset: D,
+    send_ts_out: bool,
+    upgrade_policy: VersionUpgradePolicy,
+    heartbeat_interval: Option<Duration>,
+    buf_size: Option<usize>,
+    user_agent_ext: Option<String>,
+}
+
+impl Default for ClientBuilder<Unset, Unset> {
+    fn default() -> Self {
+        Self {
+            addr: None,
+            key: Unset,
+            dataset: Unset,
+            send_ts_out: false,
+            upgrade_policy: VersionUpgradePolicy::default(),
+            heartbeat_interval: None,
+            buf_size: None,
+            user_agent_ext: None,
+        }
+    }
+}
+
+impl<AK, D> ClientBuilder<AK, D> {
+    /// Sets `ts_out`, which when enabled instructs the gateway to send a send timestamp
+    /// after every record. These can be decoded with the special [`WithTsOut`](dbn::record::WithTsOut) type.
+    pub fn send_ts_out(mut self, send_ts_out: bool) -> Self {
+        self.send_ts_out = send_ts_out;
+        self
+    }
+
+    /// Sets `upgrade_policy`, which controls how to decode data from prior DBN
+    /// versions. The current default is to upgrade them to the latest version while
+    /// decoding.
+    pub fn upgrade_policy(mut self, upgrade_policy: VersionUpgradePolicy) -> Self {
+        self.upgrade_policy = upgrade_policy;
+        self
+    }
+
+    /// Sets `heartbeat_interval`, which controls the interval at which the gateway
+    /// will send heartbeat records if no other data records are sent. If no heartbeat
+    /// interval is configured, the gateway default will be used.
+    ///
+    /// Note that granularity of less than a second is not supported and will be
+    /// ignored.
+    pub fn heartbeat_interval(mut self, heartbeat_interval: Duration) -> Self {
+        if heartbeat_interval.subsec_nanoseconds() > 0 {
+            warn!(
+                "heartbeat_interval subsecond precision ignored: {}ns",
+                heartbeat_interval.subsec_nanoseconds()
+            )
+        }
+        self.heartbeat_interval = Some(heartbeat_interval);
+        self
+    }
+
+    /// Sets the initial size of the internal buffer used for reading data from the
+    /// TCP socket.
+    pub fn buffer_size(mut self, size: usize) -> Self {
+        self.buf_size = Some(size);
+        self
+    }
+
+    /// Overrides the address of the gateway the client will connect to. This is an
+    /// advanced method.
+    ///
+    /// # Errors
+    /// This function returns an error when `addr` fails to resolve.
+    pub async fn addr(mut self, addr: impl ToSocketAddrs) -> crate::Result<Self> {
+        const PARAM_NAME: &str = "addr";
+        let addrs: Vec<_> = lookup_host(addr)
+            .await
+            .map_err(|e| crate::Error::bad_arg(PARAM_NAME, format!("{e}")))?
+            .collect();
+        self.addr = Some(Arc::new(addrs));
+        Ok(self)
+    }
+
+    /// Extends the user agent. Intended for library authors.
+    pub fn user_agent_extension(mut self, extension: String) -> Self {
+        self.user_agent_ext = Some(extension);
+        self
+    }
+}
+
+impl ClientBuilder<Unset, Unset> {
+    /// Creates a new [`ClientBuilder`].
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+impl<D> ClientBuilder<Unset, D> {
+    /// Sets the API key.
+    ///
+    /// # Errors
+    /// This function returns an error when the API key is invalid.
+    pub fn key(self, key: impl ToString) -> crate::Result<ClientBuilder<ApiKey, D>> {
+        Ok(ClientBuilder {
+            addr: self.addr,
+            key: ApiKey::new(key.to_string())?,
+            dataset: self.dataset,
+            send_ts_out: self.send_ts_out,
+            upgrade_policy: self.upgrade_policy,
+            heartbeat_interval: self.heartbeat_interval,
+            buf_size: self.buf_size,
+            user_agent_ext: self.user_agent_ext,
+        })
+    }
+
+    /// Sets the API key reading it from the `DATABENTO_API_KEY` environment
+    /// variable.
+    ///
+    /// # Errors
+    /// This function returns an error when the environment variable is not set or the
+    /// API key is invalid.
+    pub fn key_from_env(self) -> crate::Result<ClientBuilder<ApiKey, D>> {
+        let key = crate::key_from_env()?;
+        self.key(key)
+    }
+}
+
+impl<AK> ClientBuilder<AK, Unset> {
+    /// Sets the dataset.
+    pub fn dataset(self, dataset: impl ToString) -> ClientBuilder<AK, String> {
+        ClientBuilder {
+            addr: self.addr,
+            key: self.key,
+            dataset: dataset.to_string(),
+            send_ts_out: self.send_ts_out,
+            upgrade_policy: self.upgrade_policy,
+            heartbeat_interval: self.heartbeat_interval,
+            buf_size: self.buf_size,
+            user_agent_ext: self.user_agent_ext,
+        }
+    }
+}
+
+impl ClientBuilder<ApiKey, String> {
+    /// Initializes the client and attempts to connect to the gateway.
+    ///
+    /// # Errors
+    /// This function returns an error when its unable
+    /// to connect and authenticate with the Live gateway.
+    pub async fn build(self) -> crate::Result<Client> {
+        Client::new(self).await
+    }
+}
+
+```
+
+## High-Level Overview
+
+This file is a Rust source code containing approximately 776 words of content. It serves as Library source code in the databento-rs project.
+
+## Detailed Analysis
+
+- Defines public structures
+- Contains trait or type implementations
+- Uses async/await patterns
+
+## Key Components
+
+- **Client**
+- **ClientBuilder**
+- **Default**
+- **PARAM_NAME**
+- **Subscription**
+- **ToSocketAddrs**
+- **ToString**
+- **TypedBuilder**
+- **Unset**
+- **addr**
+- **buffer_size**
+- **build**
+- **client**
+- **dataset**
+- **default**
+- **heartbeat_interval**
+- **key**
+- **key_from_env**
+- **net**
+- **new**
+- **protocol**
+- **send_ts_out**
+- **upgrade_policy**
+- **user_agent_extension**
+- **warn**
+
+## Related Files
+
+- Other files in `src/` directory
+- See repository index for complete file listing
+
+## Usage and Examples
+
+See related files and documentation for usage patterns.
